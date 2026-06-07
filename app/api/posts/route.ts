@@ -35,8 +35,11 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'この大会は現在受付していません' }, { status: 400 })
   }
 
-  const now = new Date()
-  if (now < new Date(tournament.starts_at) || now > new Date(tournament.ends_at)) {
+  // 日付のみで比較（タイムゾーンの影響を排除）
+  const todayJST = new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().split('T')[0]
+  const startDate = tournament.starts_at.split('T')[0]
+  const endDate = tournament.ends_at.split('T')[0]
+  if (todayJST < startDate || todayJST > endDate) {
     return NextResponse.json({ error: '大会の開催期間外です' }, { status: 400 })
   }
 

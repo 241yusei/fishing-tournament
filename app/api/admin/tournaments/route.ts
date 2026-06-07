@@ -42,6 +42,9 @@ export async function POST(req: NextRequest) {
 
   const passwordHash = await bcrypt.hash(body.password, 12)
 
+  // datetime-local の値はタイムゾーンなし → JST として扱うため +09:00 を付与
+  const toJST = (dt: string) => dt.includes('+') ? dt : `${dt}:00+09:00`
+
   const supabase = createAdminClient()
   const { data, error } = await supabase
     .from('tournaments')
@@ -49,8 +52,8 @@ export async function POST(req: NextRequest) {
       name: body.name,
       description: body.description ?? null,
       password_hash: passwordHash,
-      starts_at: body.startsAt,
-      ends_at: body.endsAt,
+      starts_at: toJST(body.startsAt),
+      ends_at: toJST(body.endsAt),
       target_fish: body.targetFish ?? [],
       status: body.status ?? 'active',
       created_by: user.id,
