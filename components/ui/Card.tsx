@@ -4,7 +4,7 @@ import { cn } from '@/lib/utils'
 export function Card({ className, children, ...props }: HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn('glass rounded-2xl', className)}
+      className={cn('panel rounded-lg', className)}
       {...props}
     >
       {children}

@@ -47,14 +47,14 @@ export function PhotoPicker({ onSelect }: PhotoPickerProps) {
         onChange={handleChange}
       />
       {preview ? (
-        <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-white/5 ring-2 ring-cyan-400/40 ring-offset-2 ring-offset-[#060E1C]">
+        <div className="relative w-full aspect-[4/3] rounded-sm overflow-hidden bg-[#121410] border border-[#D4FF3F]/50">
           <Image src={preview} alt="釣果写真" fill className="object-cover" unoptimized />
           <button
             onClick={() => {
               setPreview(null)
               if (inputRef.current) inputRef.current.value = ''
             }}
-            className="absolute top-3 right-3 bg-black/60 text-white rounded-full w-9 h-9 flex items-center justify-center text-lg"
+            className="absolute top-3 right-3 bg-[#0A0B09]/80 border border-[#F2F4EF]/20 text-white w-9 h-9 flex items-center justify-center text-lg"
           >
             ✕
           </button>
@@ -63,11 +63,14 @@ export function PhotoPicker({ onSelect }: PhotoPickerProps) {
         <button
           onClick={() => inputRef.current?.click()}
           disabled={processing}
-          className="w-full aspect-[4/3] rounded-2xl border-2 border-dashed border-cyan-400/40 bg-cyan-400/5 flex flex-col items-center justify-center gap-3 text-cyan-300 hover:bg-cyan-400/10 transition-colors"
+          className="w-full aspect-[4/3] rounded-sm border border-dashed border-[#D4FF3F]/50 bg-[#D4FF3F]/[0.03] flex flex-col items-center justify-center gap-3 hover:bg-[#D4FF3F]/[0.07] transition-colors"
         >
-          <span className="text-5xl animate-float">📷</span>
-          <span className="text-base font-bold">写真を撮影する</span>
-          <span className="text-sm text-gray-500">タップしてカメラを起動</span>
+          <svg className="w-12 h-12 text-[#D4FF3F]" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+            <path d="M4 8h3l2-3h6l2 3h3v12H4V8Z" />
+            <circle cx="12" cy="13" r="3.5" />
+          </svg>
+          <span className="text-base font-black text-[#F2F4EF] tracking-wide">写真を撮影する</span>
+          <span className="label">TAP TO OPEN CAMERA</span>
         </button>
       )}
       {!preview && (
@@ -88,7 +91,7 @@ export function PhotoPicker({ onSelect }: PhotoPickerProps) {
         </Button>
       )}
       {processing && (
-        <p className="text-center text-sm text-gray-400 mt-2 animate-pulse">写真を処理中...</p>
+        <p className="text-center text-sm text-[#878E83] mt-2 animate-pulse">写真を処理中...</p>
       )}
     </div>
   )

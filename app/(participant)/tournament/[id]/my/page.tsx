@@ -38,7 +38,7 @@ function MyPosts({ id }: { id: string }) {
     : null
 
   async function share(post: MyPost) {
-    const text = `🎣 ${post.fish_species} ${post.fish_length_cm}cm を釣り上げました! #釣り大会`
+    const text = `${post.fish_species} ${post.fish_length_cm}cm を釣り上げました! #釣り大会`
     if (navigator.share) {
       try {
         await navigator.share({ text })
@@ -52,82 +52,85 @@ function MyPosts({ id }: { id: string }) {
   }
 
   return (
-    <div className="px-4 pt-6 max-w-lg mx-auto">
-      <h1 className="text-2xl font-black tracking-tight mb-4">
-        📸 <span className="text-gradient">マイ釣果</span>
-      </h1>
+    <div className="max-w-lg mx-auto">
+      <header className="px-4 pt-10 pb-4 border-b border-[#F2F4EF]/10">
+        <h1 className="font-display text-5xl leading-none text-[#F2F4EF]">
+          MY <span className="text-[#D4FF3F]">CATCH</span>
+        </h1>
+      </header>
 
-      {justPosted && (
-        <div className="bg-emerald-400/10 border border-emerald-400/30 text-emerald-300 rounded-xl px-4 py-3 text-sm mb-4 animate-fade-up">
-          🎉 投稿が完了しました! 審査後にランキングに反映されます
-        </div>
-      )}
+      <div className="px-4 pt-5">
+        {justPosted && (
+          <div className="border border-[#D4FF3F]/50 bg-[#D4FF3F]/5 text-[#D4FF3F] px-4 py-3 text-sm font-bold mb-4 animate-fade-up">
+            投稿が完了しました — 審査後にランキングに反映されます
+          </div>
+        )}
 
-      {personalBest && (
-        <div className="glass rounded-2xl p-4 mb-5 border-amber-400/30 flex items-center gap-4 animate-fade-up">
-          <span className="text-3xl">🏅</span>
-          <div className="flex-1 min-w-0">
-            <p className="text-[10px] font-black tracking-widest text-amber-300">PERSONAL BEST — 自己ベスト</p>
-            <p className="text-2xl font-black text-gradient-gold tracking-tight">
-              {personalBest.fish_length_cm}<span className="text-sm font-bold ml-0.5">cm</span>
+        {personalBest && (
+          <div className="panel rounded-sm p-4 mb-5 flex items-center justify-between gap-4 animate-fade-up">
+            <div className="min-w-0">
+              <p className="label text-[#D4FF3F]">PERSONAL BEST</p>
+              <p className="text-xs text-[#878E83] truncate mt-1">{personalBest.fish_species}・{personalBest.location}</p>
+            </div>
+            <p className="font-display text-5xl leading-none text-[#D4FF3F] flex-shrink-0">
+              {personalBest.fish_length_cm}<span className="text-lg text-[#878E83] ml-1">cm</span>
             </p>
-            <p className="text-xs text-gray-400 truncate">{personalBest.fish_species}・{personalBest.location}</p>
           </div>
-        </div>
-      )}
+        )}
 
-      {loading && <p className="text-center py-16 text-gray-500 animate-pulse">読み込み中...</p>}
+        {loading && <p className="text-center py-16 text-[#5A5F56] animate-pulse text-sm">LOADING...</p>}
 
-      {!loading && posts.length === 0 && (
-        <div className="text-center py-16 text-gray-500">
-          <p className="text-5xl mb-4 animate-float">🎣</p>
-          <p className="font-bold text-gray-300">まだ釣果がありません</p>
-          <p className="text-sm mt-1">最初の1匹を投稿しよう!</p>
-        </div>
-      )}
+        {!loading && posts.length === 0 && (
+          <div className="text-center py-20">
+            <p className="font-display text-5xl text-[#1E211C]">NO CATCH YET</p>
+            <p className="text-sm text-[#878E83] mt-2">最初の1匹を投稿しよう</p>
+          </div>
+        )}
 
-      <div className="space-y-4 pb-4">
-        {posts.map((post, i) => (
-          <div key={post.id} className="glass rounded-2xl overflow-hidden animate-fade-up" style={{ animationDelay: `${Math.min(i * 0.06, 0.4)}s` }}>
-            <div className="relative w-full h-48 bg-white/5">
-              <Image
-                src={post.photo_url}
-                alt={`${post.fish_species}の写真`}
-                fill
-                className="object-cover"
-                unoptimized
-              />
-              {personalBest?.id === post.id && (
-                <span className="absolute top-3 left-3 px-2 py-1 rounded-lg text-[10px] font-black bg-amber-400/90 text-[#3B2A00]">
-                  🏅 自己ベスト
-                </span>
-              )}
-            </div>
-            <div className="p-4">
-              <div className="flex items-center justify-between mb-2">
-                <p className="font-black text-white">
-                  {post.fish_species}・<span className="text-gradient">{post.fish_length_cm}cm</span>
-                </p>
-                <Badge variant={post.status} />
+        <div className="space-y-4 pb-4">
+          {posts.map((post, i) => (
+            <div key={post.id} className="panel rounded-sm overflow-hidden animate-fade-up" style={{ animationDelay: `${Math.min(i * 0.05, 0.3)}s` }}>
+              <div className="relative w-full h-48 bg-[#121410]">
+                <Image
+                  src={post.photo_url}
+                  alt={`${post.fish_species}の写真`}
+                  fill
+                  className="object-cover"
+                  unoptimized
+                />
+                {personalBest?.id === post.id && (
+                  <span className="absolute top-0 left-0 clip-tag bg-[#D4FF3F] text-[#0A0B09] pl-3 pr-5 py-1 text-[10px] font-black tracking-[0.2em]">
+                    BEST
+                  </span>
+                )}
               </div>
-              <p className="text-sm text-gray-400">{post.location}</p>
-              <p className="text-xs text-gray-500 mt-1">{formatDateTime(post.created_at)}</p>
-              {post.status === 'rejected' && post.reject_reason && (
-                <div className="mt-2 bg-red-400/10 border border-red-400/30 text-red-300 rounded-lg px-3 py-2 text-sm">
-                  却下理由: {post.reject_reason}
+              <div className="p-4">
+                <div className="flex items-center justify-between mb-1">
+                  <p className="font-black text-[#F2F4EF]">
+                    {post.fish_species}
+                    <span className="font-display text-2xl ml-2 align-middle">{post.fish_length_cm}<span className="text-xs text-[#878E83]">cm</span></span>
+                  </p>
+                  <Badge variant={post.status} />
                 </div>
-              )}
-              {post.status === 'approved' && (
-                <button
-                  onClick={() => share(post)}
-                  className="mt-3 w-full glass rounded-xl py-2.5 text-sm font-bold text-cyan-300 hover:bg-white/10 transition-colors"
-                >
-                  🔗 この釣果をシェアする
-                </button>
-              )}
+                <p className="text-sm text-[#878E83]">{post.location}</p>
+                <p className="text-[10px] text-[#5A5F56] mt-1">{formatDateTime(post.created_at)}</p>
+                {post.status === 'rejected' && post.reject_reason && (
+                  <div className="mt-2 border border-[#FF5A48]/40 text-[#FF5A48] px-3 py-2 text-sm">
+                    却下理由: {post.reject_reason}
+                  </div>
+                )}
+                {post.status === 'approved' && (
+                  <button
+                    onClick={() => share(post)}
+                    className="mt-3 w-full border border-[#F2F4EF]/20 py-2.5 text-xs font-black tracking-[0.2em] text-[#F2F4EF] hover:border-[#D4FF3F] hover:text-[#D4FF3F] transition-colors"
+                  >
+                    SHARE — この釣果をシェア
+                  </button>
+                )}
+              </div>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
     </div>
   )

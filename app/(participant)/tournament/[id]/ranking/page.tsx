@@ -63,86 +63,88 @@ export default function RankingPage({ params }: { params: Promise<{ id: string }
   const rest = filtered.slice(3)
 
   return (
-    <div className="px-4 pt-6 max-w-lg mx-auto">
-      <div className="flex items-center justify-between mb-1">
-        <h1 className="text-2xl font-black tracking-tight">
-          🏆 <span className="text-gradient-gold">RANKING</span>
-        </h1>
-        <div className="flex items-center gap-1.5 text-[10px] text-gray-500">
-          <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-live" />
-          {updatedAt
-            ? `${updatedAt.toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' })} 更新・30秒ごとに自動更新`
-            : '自動更新'}
-        </div>
-      </div>
-      <p className="text-xs text-gray-500 mb-4">1人につきベスト記録1匹でランキングされます</p>
-
-      {stats && (
-        <div className="grid grid-cols-3 gap-2 mb-5">
-          <StatBox label="参加者" value={`${stats.participants}`} unit="人" />
-          <StatBox label="承認釣果" value={`${stats.total_posts}`} unit="匹" />
-          <StatBox label="トップ記録" value={stats.top_length_cm != null ? `${stats.top_length_cm}` : '-'} unit="cm" gold />
-        </div>
-      )}
-
-      {speciesList.length > 1 && (
-        <div className="flex gap-2 overflow-x-auto pb-2 mb-4 -mx-4 px-4">
-          {['all', ...speciesList].map((s) => (
-            <button
-              key={s}
-              onClick={() => setSpeciesFilter(s)}
-              className={`flex-shrink-0 px-4 py-1.5 rounded-full text-xs font-bold transition-colors border ${
-                speciesFilter === s
-                  ? 'bg-cyan-400/20 text-cyan-300 border-cyan-400/50'
-                  : 'glass text-gray-400 border-white/10'
-              }`}
-            >
-              {s === 'all' ? 'すべて' : s}
-            </button>
-          ))}
-        </div>
-      )}
-
-      {loading && (
-        <div className="text-center py-16 text-gray-500 animate-pulse">読み込み中...</div>
-      )}
-
-      {error && (
-        <div className="bg-red-400/10 border border-red-400/30 text-red-300 rounded-xl px-4 py-3 text-sm">{error}</div>
-      )}
-
-      {!loading && !error && filtered.length === 0 && (
-        <div className="text-center py-16 text-gray-500">
-          <p className="text-5xl mb-4 animate-float">🎣</p>
-          <p className="text-base font-bold text-gray-300">まだ釣果がありません</p>
-          <p className="text-sm mt-1">最初の1匹を釣り上げてヒーローになろう!</p>
-        </div>
-      )}
-
-      {!loading && !error && top3.length > 0 && (
-        <div className="mb-6">
-          <Podium entries={top3} />
-        </div>
-      )}
-
-      <div className="space-y-3 pb-4">
-        {rest.map((entry, i) => (
-          <div key={entry.post_id} className="animate-fade-up" style={{ animationDelay: `${Math.min(i * 0.05, 0.5)}s` }}>
-            <RankingCard entry={entry} />
+    <div className="max-w-lg mx-auto">
+      <header className="px-4 pt-10 pb-4 border-b border-[#F2F4EF]/10">
+        <div className="flex items-end justify-between">
+          <h1 className="font-display text-5xl leading-none text-[#F2F4EF]">
+            RANK<span className="text-[#D4FF3F]">ING</span>
+          </h1>
+          <div className="flex items-center gap-1.5 text-[9px] font-bold tracking-widest text-[#5A5F56] pb-1">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#D4FF3F] animate-live" />
+            {updatedAt
+              ? `UPDATED ${updatedAt.toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' })}`
+              : 'AUTO REFRESH'}
           </div>
-        ))}
+        </div>
+        <p className="text-[11px] text-[#5A5F56] mt-2">1人につきベスト記録1匹でランキング・30秒ごとに自動更新</p>
+
+        {stats && (
+          <div className="grid grid-cols-3 mt-4 border border-[#F2F4EF]/10 divide-x divide-[#F2F4EF]/10">
+            <StatBox label="ANGLERS" value={`${stats.participants}`} />
+            <StatBox label="CATCHES" value={`${stats.total_posts}`} />
+            <StatBox label="TOP SIZE" value={stats.top_length_cm != null ? `${stats.top_length_cm}` : '--'} volt />
+          </div>
+        )}
+      </header>
+
+      <div className="px-4 pt-5">
+        {speciesList.length > 1 && (
+          <div className="flex gap-2 overflow-x-auto pb-3 -mx-4 px-4">
+            {['all', ...speciesList].map((s) => (
+              <button
+                key={s}
+                onClick={() => setSpeciesFilter(s)}
+                className={`flex-shrink-0 px-3 py-1 text-[11px] font-black tracking-wider border transition-colors ${
+                  speciesFilter === s
+                    ? 'bg-[#D4FF3F] text-[#0A0B09] border-[#D4FF3F]'
+                    : 'text-[#878E83] border-[#F2F4EF]/15'
+                }`}
+              >
+                {s === 'all' ? 'ALL' : s}
+              </button>
+            ))}
+          </div>
+        )}
+
+        {loading && (
+          <div className="text-center py-16 text-[#5A5F56] animate-pulse text-sm">LOADING...</div>
+        )}
+
+        {error && (
+          <div className="border border-[#FF5A48]/50 text-[#FF5A48] px-4 py-3 text-sm">{error}</div>
+        )}
+
+        {!loading && !error && filtered.length === 0 && (
+          <div className="text-center py-20">
+            <p className="font-display text-5xl text-[#1E211C]">NO CATCH YET</p>
+            <p className="text-sm text-[#878E83] mt-2">最初の1匹を釣り上げてリーダーになろう</p>
+          </div>
+        )}
+
+        {!loading && !error && top3.length > 0 && (
+          <div className="mb-5">
+            <Podium entries={top3} />
+          </div>
+        )}
+
+        {rest.length > 0 && (
+          <div className="border-t border-[#F2F4EF]/8 pb-4">
+            {rest.map((entry) => (
+              <RankingCard key={entry.post_id} entry={entry} />
+            ))}
+          </div>
+        )}
       </div>
     </div>
   )
 }
 
-function StatBox({ label, value, unit, gold }: { label: string; value: string; unit: string; gold?: boolean }) {
+function StatBox({ label, value, volt }: { label: string; value: string; volt?: boolean }) {
   return (
-    <div className="glass rounded-xl px-2 py-3 text-center">
-      <p className="text-[10px] text-gray-500 font-bold tracking-wider mb-0.5">{label}</p>
-      <p className={`text-xl font-black tracking-tight ${gold ? 'text-gradient-gold' : 'text-gradient'}`}>
+    <div className="px-3 py-2.5">
+      <p className="text-[9px] font-black tracking-[0.2em] text-[#5A5F56]">{label}</p>
+      <p className={`font-display text-3xl leading-none mt-1 ${volt ? 'text-[#D4FF3F]' : 'text-[#F2F4EF]'}`}>
         {value}
-        <span className="text-[10px] font-bold ml-0.5">{unit}</span>
       </p>
     </div>
   )

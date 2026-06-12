@@ -31,7 +31,7 @@ export function Countdown({ startsAt, endsAt }: CountdownProps) {
     }
   }, [])
 
-  if (nowMs === null) return <div className="h-[72px]" />
+  if (nowMs === null) return <div className="h-[76px]" />
 
   const startMs = new Date(startsAt).getTime()
   const endMs = new Date(endsAt).getTime()
@@ -39,41 +39,43 @@ export function Countdown({ startsAt, endsAt }: CountdownProps) {
   let label: string
   let parts: ReturnType<typeof diffParts>
   if (nowMs < startMs) {
-    label = '開始まで'
+    label = 'STARTS IN'
     parts = diffParts(startMs, nowMs)
   } else {
-    label = '終了まで'
+    label = 'TIME REMAINING'
     parts = diffParts(endMs, nowMs)
   }
 
   if (!parts) {
     return (
-      <div className="glass rounded-xl px-4 py-3 text-center">
-        <p className="text-sm font-bold text-gray-400">この大会は終了しました</p>
-        <p className="text-xs text-gray-500 mt-0.5">最終結果はランキングをチェック!</p>
+      <div className="panel rounded-sm px-4 py-3 text-center">
+        <p className="label">FINISHED</p>
+        <p className="text-sm font-bold text-[#878E83] mt-1">この大会は終了しました — 最終結果はランキングへ</p>
       </div>
     )
   }
 
   const cells = [
-    { v: parts.days, u: 'DAYS' },
+    { v: parts.days, u: 'DAY' },
     { v: parts.hours, u: 'HRS' },
     { v: parts.minutes, u: 'MIN' },
     { v: parts.seconds, u: 'SEC' },
   ]
 
   return (
-    <div className="glass rounded-xl px-4 py-3">
-      <p className="text-[10px] font-bold text-cyan-300 tracking-widest text-center mb-1.5">
-        ⏳ {label}
-      </p>
-      <div className="flex items-center justify-center gap-3">
-        {cells.map((c) => (
-          <div key={c.u} className="text-center min-w-[44px]">
-            <p className="text-2xl font-black text-gradient tabular-nums leading-none">
+    <div className="panel rounded-sm px-4 py-3">
+      <div className="flex items-center justify-between">
+        <p className="label">{label}</p>
+        <span className="w-1.5 h-1.5 rounded-full bg-[#D4FF3F] animate-live" />
+      </div>
+      <div className="flex items-baseline gap-4 mt-1">
+        {cells.map((c, i) => (
+          <div key={c.u} className="flex items-baseline gap-1">
+            <span className="font-display text-4xl leading-none text-[#F2F4EF] tabular-nums">
               {String(c.v).padStart(2, '0')}
-            </p>
-            <p className="text-[9px] font-bold text-gray-500 tracking-widest mt-1">{c.u}</p>
+            </span>
+            <span className="text-[9px] font-black tracking-widest text-[#5A5F56]">{c.u}</span>
+            {i < cells.length - 1 && <span className="font-display text-2xl text-[#5A5F56] ml-2">:</span>}
           </div>
         ))}
       </div>

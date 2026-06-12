@@ -47,70 +47,71 @@ export default function NewTournamentPage() {
     router.push('/admin/dashboard')
   }
 
+  const dateInputClass =
+    'w-full h-12 px-3 rounded-sm border border-[#F2F4EF]/15 bg-[#0A0B09] text-[#F2F4EF] text-sm focus:outline-none focus:border-[#D4FF3F] [color-scheme:dark]'
+
   return (
     <div className="min-h-screen">
-      <header className="px-4 pt-12 pb-6">
-        <div className="max-w-lg mx-auto">
-          <p className="text-[10px] font-black tracking-[0.3em] text-cyan-400">ADMIN</p>
-          <h1 className="text-2xl font-black tracking-tight">
-            ＋ <span className="text-gradient">大会を作成</span>
+      <header className="border-b border-[#F2F4EF]/10">
+        <div className="max-w-lg mx-auto px-4 pt-12 pb-6">
+          <p className="label">ADMIN CONSOLE</p>
+          <h1 className="font-display text-5xl leading-none mt-1 text-[#F2F4EF]">
+            NEW <span className="text-[#D4FF3F]">GAME</span>
           </h1>
         </div>
       </header>
-      <main className="px-4 pb-12 max-w-lg mx-auto">
-        <form onSubmit={handleSubmit} className="glass rounded-2xl p-5 space-y-5">
-          <Input id="name" label="大会名 *" placeholder="例: 春の釣り大会2026" value={name} onChange={(e) => setName(e.target.value)} />
+      <main className="px-4 py-6 max-w-lg mx-auto">
+        <form onSubmit={handleSubmit} className="space-y-6">
+          <Input id="name" label="NAME — 大会名 *" placeholder="例: 春の釣り大会2026" value={name} onChange={(e) => setName(e.target.value)} />
           <div>
-            <label className="block text-sm font-bold text-gray-300 mb-1.5 tracking-wide">説明</label>
+            <label className="label block mb-2">DESCRIPTION — 説明</label>
             <textarea
-              className="w-full px-4 py-3 rounded-xl border border-white/15 bg-white/5 text-[#E8F1F8] placeholder-gray-500 text-base focus:outline-none focus:ring-2 focus:ring-cyan-400 resize-none"
+              className="w-full px-4 py-3 rounded-sm border border-[#F2F4EF]/15 bg-[#0A0B09] text-[#F2F4EF] placeholder-[#5A5F56] text-base focus:outline-none focus:border-[#D4FF3F] resize-none"
               rows={3}
               placeholder="大会のルールや説明を入力してください"
               value={description}
               onChange={(e) => setDescription(e.target.value)}
             />
           </div>
-          <Input id="password" label="大会パスワード *" type="text" placeholder="参加者に配布するパスワード" value={password} onChange={(e) => setPassword(e.target.value)} />
+          <Input id="password" label="PASSWORD — 大会パスワード *" type="text" placeholder="参加者に配布するパスワード" value={password} onChange={(e) => setPassword(e.target.value)} />
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-sm font-bold text-gray-300 mb-1.5 tracking-wide">開始日時 *</label>
-              <input type="datetime-local" value={startsAt} onChange={(e) => setStartsAt(e.target.value)}
-                className="w-full h-12 px-3 rounded-xl border border-white/15 bg-white/5 text-[#E8F1F8] text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400 [color-scheme:dark]" />
+              <label className="label block mb-2">START *</label>
+              <input type="datetime-local" value={startsAt} onChange={(e) => setStartsAt(e.target.value)} className={dateInputClass} />
             </div>
             <div>
-              <label className="block text-sm font-bold text-gray-300 mb-1.5 tracking-wide">終了日時 *</label>
-              <input type="datetime-local" value={endsAt} onChange={(e) => setEndsAt(e.target.value)}
-                className="w-full h-12 px-3 rounded-xl border border-white/15 bg-white/5 text-[#E8F1F8] text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400 [color-scheme:dark]" />
+              <label className="label block mb-2">END *</label>
+              <input type="datetime-local" value={endsAt} onChange={(e) => setEndsAt(e.target.value)} className={dateInputClass} />
             </div>
           </div>
           <div>
-            <label className="block text-sm font-bold text-gray-300 mb-2 tracking-wide">対象魚種(任意)</label>
+            <label className="label block mb-2">TARGET — 対象魚種(任意)</label>
             <div className="flex flex-wrap gap-2">
               {COMMON_FISH.map((fish) => (
                 <button
                   type="button" key={fish}
                   onClick={() => toggleFish(fish)}
-                  className={`px-4 py-2 rounded-full text-sm font-bold border transition-colors ${
+                  className={`px-3 py-1.5 text-xs font-black tracking-wider border transition-colors ${
                     targetFish.includes(fish)
-                      ? 'bg-cyan-400/20 text-cyan-300 border-cyan-400/50'
-                      : 'bg-white/5 text-gray-400 border-white/15 hover:border-cyan-400/40'
+                      ? 'bg-[#D4FF3F] text-[#0A0B09] border-[#D4FF3F]'
+                      : 'text-[#878E83] border-[#F2F4EF]/15 hover:border-[#D4FF3F]/50'
                   }`}
                 >
                   {fish}
                 </button>
               ))}
             </div>
-            <p className="text-xs text-gray-500 mt-1">未選択の場合は全魚種が対象</p>
+            <p className="text-xs text-[#5A5F56] mt-1.5">未選択の場合は全魚種が対象</p>
           </div>
           <div>
-            <label className="block text-sm font-bold text-gray-300 mb-2 tracking-wide">公開設定</label>
-            <div className="flex gap-3">
+            <label className="label block mb-2">VISIBILITY — 公開設定</label>
+            <div className="flex gap-2">
               {(['active', 'draft'] as const).map((s) => (
                 <button type="button" key={s} onClick={() => setStatus(s)}
-                  className={`flex-1 h-12 rounded-xl border text-sm font-bold transition-colors ${
+                  className={`flex-1 h-12 border text-sm font-black tracking-wider transition-colors ${
                     status === s
-                      ? 'bg-cyan-400/20 text-cyan-300 border-cyan-400/50'
-                      : 'bg-white/5 text-gray-400 border-white/15'
+                      ? 'bg-[#D4FF3F] text-[#0A0B09] border-[#D4FF3F]'
+                      : 'text-[#878E83] border-[#F2F4EF]/15'
                   }`}
                 >
                   {s === 'active' ? '今すぐ公開' : '下書き保存'}
@@ -118,7 +119,7 @@ export default function NewTournamentPage() {
               ))}
             </div>
           </div>
-          {error && <div className="bg-red-400/10 border border-red-400/30 text-red-300 rounded-xl px-4 py-3 text-sm">{error}</div>}
+          {error && <div className="border border-[#FF5A48]/50 text-[#FF5A48] px-4 py-3 text-sm">{error}</div>}
           <Button type="submit" size="lg" className="w-full" loading={loading}>
             大会を作成する
           </Button>

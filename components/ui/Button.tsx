@@ -9,20 +9,21 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant = 'primary', size = 'md', loading, children, disabled, ...props }, ref) => {
-    const base = 'inline-flex items-center justify-center font-bold rounded-xl transition-all active:scale-[0.97] focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#060E1C] disabled:opacity-50 disabled:cursor-not-allowed'
+    const base = 'inline-flex items-center justify-center font-black tracking-wider rounded-sm transition-all active:scale-[0.98] active:translate-y-px focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0B09] disabled:opacity-40 disabled:cursor-not-allowed'
 
     const variants = {
-      primary: 'bg-gradient-to-r from-cyan-500 to-sky-500 text-[#04121F] hover:from-cyan-400 hover:to-sky-400 glow-cyan focus-visible:ring-cyan-400',
-      gold: 'bg-gradient-to-r from-amber-400 to-yellow-500 text-[#1F1303] hover:from-amber-300 hover:to-yellow-400 glow-gold focus-visible:ring-amber-400',
-      secondary: 'glass text-cyan-300 hover:bg-white/10 focus-visible:ring-cyan-400',
-      danger: 'bg-red-500/90 text-white hover:bg-red-500 focus-visible:ring-red-400',
-      ghost: 'bg-transparent text-gray-300 hover:bg-white/5 focus-visible:ring-white/30',
+      primary: 'bg-[#D4FF3F] text-[#0A0B09] hover:bg-[#E2FF70] focus-visible:ring-[#D4FF3F]',
+      // gold は primary の強調版として残置(後方互換)
+      gold: 'bg-[#D4FF3F] text-[#0A0B09] hover:bg-[#E2FF70] focus-visible:ring-[#D4FF3F] shadow-[0_0_32px_rgba(212,255,63,0.25)]',
+      secondary: 'bg-transparent text-[#F2F4EF] border border-[#F2F4EF]/25 hover:border-[#D4FF3F] hover:text-[#D4FF3F] focus-visible:ring-[#D4FF3F]',
+      danger: 'bg-transparent text-[#FF5A48] border border-[#FF5A48]/50 hover:bg-[#FF5A48]/10 focus-visible:ring-[#FF5A48]',
+      ghost: 'bg-transparent text-[#878E83] hover:text-[#F2F4EF] focus-visible:ring-white/30',
     }
 
     const sizes = {
-      sm: 'text-sm px-4 h-10 min-h-[40px]',
-      md: 'text-base px-6 h-12 min-h-[48px]',
-      lg: 'text-lg px-8 h-14 min-h-[56px]',
+      sm: 'text-xs px-4 h-10 min-h-[40px]',
+      md: 'text-sm px-6 h-12 min-h-[48px]',
+      lg: 'text-base px-8 h-14 min-h-[56px]',
     }
 
     return (

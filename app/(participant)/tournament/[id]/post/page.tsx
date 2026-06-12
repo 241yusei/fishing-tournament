@@ -120,10 +120,8 @@ export default function PostPage({ params }: { params: Promise<{ id: string }> }
 
       {step === 1 && (
         <div className="animate-fade-up">
-          <h1 className="text-2xl font-black tracking-tight mb-2 mt-2">
-            📷 <span className="text-gradient">写真を撮影する</span>
-          </h1>
-          <p className="text-sm text-gray-400 mb-6">
+          <h1 className="text-2xl font-black tracking-tight text-[#F2F4EF] mb-2 mt-2">写真を撮影する</h1>
+          <p className="text-sm text-[#878E83] mb-6">
             釣った魚とメジャーが一緒に映った写真を撮影してください
           </p>
 
@@ -144,23 +142,21 @@ export default function PostPage({ params }: { params: Promise<{ id: string }> }
 
       {step === 2 && (
         <div className="animate-fade-up">
-          <h1 className="text-2xl font-black tracking-tight mb-6 mt-2">
-            🐟 <span className="text-gradient">釣果情報を入力</span>
-          </h1>
+          <h1 className="text-2xl font-black tracking-tight text-[#F2F4EF] mb-6 mt-2">釣果情報を入力</h1>
 
           {preview && (
-            <div className="relative w-full aspect-video rounded-xl overflow-hidden mb-6 bg-white/5">
+            <div className="relative w-full aspect-video rounded-sm overflow-hidden mb-6 bg-[#121410]">
               <Image src={preview} alt="釣果写真" fill className="object-cover" unoptimized />
             </div>
           )}
 
-          <div className="space-y-5">
+          <div className="space-y-6">
             <div>
-              <label className="block text-sm font-bold text-gray-300 mb-1.5 tracking-wide">魚の種類</label>
+              <label className="label block mb-2">SPECIES — 魚の種類</label>
               <select
                 value={fishSpecies}
                 onChange={(e) => setFishSpecies(e.target.value)}
-                className="w-full h-12 px-4 text-base rounded-xl border border-white/15 bg-white/5 text-[#E8F1F8] focus:outline-none focus:ring-2 focus:ring-cyan-400 [&>option]:bg-[#0B1830]"
+                className="w-full h-12 px-4 text-base rounded-sm border border-[#F2F4EF]/15 bg-[#0A0B09] text-[#F2F4EF] focus:outline-none focus:border-[#D4FF3F] [&>option]:bg-[#121410]"
               >
                 <option value="">選択してください</option>
                 {FISH_SPECIES.map((s) => (
@@ -175,13 +171,11 @@ export default function PostPage({ params }: { params: Promise<{ id: string }> }
                   onChange={(e) => setCustomSpecies(e.target.value)}
                 />
               )}
-              {errors.species && <p className="mt-1 text-sm text-red-400">{errors.species}</p>}
+              {errors.species && <p className="mt-1 text-sm text-[#FF5A48]">{errors.species}</p>}
             </div>
 
             <div>
-              <label className="block text-sm font-bold text-gray-300 mb-1.5 tracking-wide">
-                魚の長さ(cm)
-              </label>
+              <label className="label block mb-2">SIZE — 魚の長さ(cm)</label>
               <div className="relative">
                 <input
                   type="number"
@@ -192,16 +186,16 @@ export default function PostPage({ params }: { params: Promise<{ id: string }> }
                   placeholder="例: 42.5"
                   value={fishLength}
                   onChange={(e) => setFishLength(e.target.value)}
-                  className="w-full h-12 px-4 pr-16 text-base rounded-xl border border-white/15 bg-white/5 text-[#E8F1F8] placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-cyan-400"
+                  className="w-full h-12 px-4 pr-16 text-base rounded-sm border border-[#F2F4EF]/15 bg-[#0A0B09] text-[#F2F4EF] placeholder-[#5A5F56] focus:outline-none focus:border-[#D4FF3F]"
                 />
-                <span className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 font-bold">cm</span>
+                <span className="absolute right-4 top-1/2 -translate-y-1/2 text-[#5A5F56] font-bold text-sm">cm</span>
               </div>
-              {errors.length && <p className="mt-1 text-sm text-red-400">{errors.length}</p>}
+              {errors.length && <p className="mt-1 text-sm text-[#FF5A48]">{errors.length}</p>}
             </div>
 
             <Input
               id="location"
-              label="釣れた場所"
+              label="SPOT — 釣れた場所"
               placeholder="例: 名古屋港・東防波堤"
               value={location}
               onChange={(e) => setLocation(e.target.value)}
@@ -220,36 +214,34 @@ export default function PostPage({ params }: { params: Promise<{ id: string }> }
 
       {step === 3 && (
         <div className="animate-fade-up">
-          <h1 className="text-2xl font-black tracking-tight mb-6 mt-2">
-            ✅ <span className="text-gradient">内容を確認</span>
-          </h1>
+          <h1 className="text-2xl font-black tracking-tight text-[#F2F4EF] mb-6 mt-2">内容を確認</h1>
 
           {preview && (
-            <div className="relative w-full aspect-video rounded-xl overflow-hidden mb-5 bg-white/5">
+            <div className="relative w-full aspect-video rounded-sm overflow-hidden mb-5 bg-[#121410]">
               <Image src={preview} alt="釣果写真" fill className="object-cover" unoptimized />
             </div>
           )}
 
-          <div className="glass rounded-2xl p-5 space-y-3 mb-6">
-            <Row label="魚の種類" value={species} />
-            <Row label="長さ" value={`${fishLength} cm`} />
-            <Row label="場所" value={location} />
+          <div className="panel rounded-sm p-5 space-y-3 mb-6">
+            <Row label="SPECIES" value={species} />
+            <Row label="SIZE" value={`${fishLength} cm`} />
+            <Row label="SPOT" value={location} />
           </div>
 
           {error && (
-            <div className="bg-red-400/10 border border-red-400/30 text-red-300 rounded-xl px-4 py-3 text-sm mb-4">{error}</div>
+            <div className="border border-[#FF5A48]/50 text-[#FF5A48] px-4 py-3 text-sm mb-4">{error}</div>
           )}
 
           <div className="space-y-3">
             <Button variant="gold" size="lg" className="w-full" onClick={handleSubmit} loading={loading}>
-              🎣 この釣果で勝負する!
+              この釣果で勝負する
             </Button>
             <Button variant="ghost" size="md" className="w-full" onClick={() => setStep(2)} disabled={loading}>
               ← 修正する
             </Button>
           </div>
 
-          <p className="text-center text-xs text-gray-500 mt-4">
+          <p className="text-center text-xs text-[#5A5F56] mt-4">
             投稿後に店舗スタッフが内容を確認します
           </p>
         </div>
@@ -261,8 +253,8 @@ export default function PostPage({ params }: { params: Promise<{ id: string }> }
 function Row({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex items-baseline justify-between gap-4">
-      <span className="text-sm text-gray-500 flex-shrink-0">{label}</span>
-      <span className="text-base font-bold text-white text-right">{value}</span>
+      <span className="text-[10px] font-black tracking-[0.2em] text-[#5A5F56] flex-shrink-0">{label}</span>
+      <span className="text-base font-bold text-[#F2F4EF] text-right">{value}</span>
     </div>
   )
 }

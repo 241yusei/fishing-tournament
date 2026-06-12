@@ -68,26 +68,25 @@ export default function ReviewPage({ params }: { params: Promise<{ id: string }>
 
   return (
     <div className="min-h-screen">
-      <header className="bg-[#081224]/90 backdrop-blur-xl border-b border-white/10 px-4 pt-12 pb-4 sticky top-0 z-30">
+      <header className="bg-[#0A0B09]/95 backdrop-blur-md border-b border-[#F2F4EF]/10 px-4 pt-12 pb-4 sticky top-0 z-30">
         <div className="max-w-2xl mx-auto">
-          <p className="text-[10px] font-black tracking-[0.3em] text-cyan-400">ADMIN</p>
-          <h1 className="text-lg font-black tracking-tight">
-            <span className="text-gradient">審査ダッシュボード</span>
-            {tournament && <span className="text-gray-400 text-sm font-bold ml-2">{tournament.name}</span>}
+          <p className="label">ADMIN CONSOLE{tournament ? ` — ${tournament.name}` : ''}</p>
+          <h1 className="font-display text-4xl leading-none mt-1 text-[#F2F4EF]">
+            RE<span className="text-[#D4FF3F]">VIEW</span>
           </h1>
           <div className="flex gap-2 mt-3 overflow-x-auto pb-1">
             {(Object.keys(filterLabels) as Filter[]).map((f) => (
               <button
                 key={f}
                 onClick={() => setFilter(f)}
-                className={`flex-shrink-0 px-4 py-1.5 rounded-full text-sm font-bold transition-colors border ${
+                className={`flex-shrink-0 px-3 py-1.5 text-xs font-black tracking-wider border transition-colors ${
                   filter === f
-                    ? 'bg-cyan-400/20 text-cyan-300 border-cyan-400/50'
-                    : 'bg-white/5 text-gray-400 border-white/10'
+                    ? 'bg-[#D4FF3F] text-[#0A0B09] border-[#D4FF3F]'
+                    : 'text-[#878E83] border-[#F2F4EF]/15'
                 }`}
               >
                 {filterLabels[f]}
-                <span className={`ml-1.5 text-xs ${f === 'pending' && counts[f] > 0 ? 'text-amber-300' : 'opacity-60'}`}>
+                <span className={`ml-1.5 ${filter !== f && f === 'pending' && counts[f] > 0 ? 'text-amber-300' : 'opacity-60'}`}>
                   {counts[f]}
                 </span>
               </button>
@@ -97,12 +96,12 @@ export default function ReviewPage({ params }: { params: Promise<{ id: string }>
       </header>
 
       <main className="px-4 py-6 max-w-2xl mx-auto">
-        {loading && <p className="text-center py-16 text-gray-500 animate-pulse">読み込み中...</p>}
+        {loading && <p className="text-center py-16 text-[#5A5F56] animate-pulse text-sm">LOADING...</p>}
 
         {!loading && visible.length === 0 && (
-          <div className="text-center py-16 text-gray-500">
-            <p className="text-5xl mb-4">✅</p>
-            <p className="font-bold text-gray-300">{filter === 'pending' ? '審査待ちの投稿はありません' : '該当する投稿がありません'}</p>
+          <div className="text-center py-20">
+            <p className="font-display text-5xl text-[#1E211C]">ALL CLEAR</p>
+            <p className="text-sm text-[#878E83] mt-2">{filter === 'pending' ? '審査待ちの投稿はありません' : '該当する投稿がありません'}</p>
           </div>
         )}
 

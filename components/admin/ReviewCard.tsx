@@ -36,10 +36,10 @@ export function ReviewCard({ post, tournamentStartsAt, tournamentEndsAt, onActio
 
   return (
     <>
-      <div className="glass rounded-2xl overflow-hidden">
+      <div className="panel rounded-sm overflow-hidden">
         <button
           onClick={() => setImgOpen(true)}
-          className="w-full aspect-video bg-white/5 block relative"
+          className="w-full aspect-video bg-[#121410] block relative"
           aria-label="写真を拡大"
         >
           <Image
@@ -57,24 +57,24 @@ export function ReviewCard({ post, tournamentStartsAt, tournamentEndsAt, onActio
 
         <div className="p-4 space-y-2">
           <div className="flex items-start justify-between">
-            <p className="text-lg font-black text-white">{post.participant_name}</p>
-            <p className="text-gradient font-black text-2xl tracking-tight">
-              {post.fish_length_cm}<span className="text-sm font-bold">cm</span>
+            <p className="text-lg font-black text-[#F2F4EF]">{post.participant_name}</p>
+            <p className="font-display text-3xl leading-none text-[#F2F4EF]">
+              {post.fish_length_cm}<span className="text-sm text-[#878E83] ml-1">cm</span>
             </p>
           </div>
-          <p className="text-sm text-gray-400">
+          <p className="text-sm text-[#878E83]">
             {post.fish_species}・{post.location}
           </p>
-          <p className="text-xs text-gray-500">投稿日時: {formatDateTime(post.created_at)}</p>
+          <p className="text-[11px] text-[#5A5F56]">投稿日時: {formatDateTime(post.created_at)}</p>
 
           {post.exif_taken_at ? (
-            <div className={`text-xs rounded-lg px-3 py-2 ${isExifOutOfRange ? 'bg-red-400/10 border border-red-400/40 text-red-300 font-bold' : 'bg-white/5 text-gray-400'}`}>
-              📷 撮影日時: {formatDateTime(post.exif_taken_at)}
-              {isExifOutOfRange && ' ⚠️ 大会期間外'}
+            <div className={`text-xs px-3 py-2 border ${isExifOutOfRange ? 'border-[#FF5A48]/50 text-[#FF5A48] font-bold' : 'border-[#F2F4EF]/10 text-[#878E83]'}`}>
+              撮影日時: {formatDateTime(post.exif_taken_at)}
+              {isExifOutOfRange && ' — 大会期間外'}
             </div>
           ) : (
-            <div className="text-xs rounded-lg px-3 py-2 bg-amber-400/10 border border-amber-400/30 text-amber-300">
-              📷 撮影日時のEXIF情報なし(スクリーンショット等の可能性)
+            <div className="text-xs px-3 py-2 border border-amber-300/40 text-amber-300">
+              撮影日時のEXIF情報なし(スクリーンショット等の可能性)
             </div>
           )}
 
@@ -83,14 +83,14 @@ export function ReviewCard({ post, tournamentStartsAt, tournamentEndsAt, onActio
               href={`https://www.google.com/maps?q=${post.exif_lat},${post.exif_lng}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="block text-xs text-cyan-400 underline"
+              className="block text-xs text-[#D4FF3F] underline underline-offset-4"
             >
-              📍 GPS: {post.exif_lat.toFixed(4)}, {post.exif_lng.toFixed(4)}(地図で確認)
+              GPS: {post.exif_lat.toFixed(4)}, {post.exif_lng.toFixed(4)}(地図で確認)
             </a>
           )}
 
           {post.status === 'rejected' && post.reject_reason && (
-            <div className="text-xs rounded-lg px-3 py-2 bg-red-400/10 text-red-300">
+            <div className="text-xs px-3 py-2 border border-[#FF5A48]/30 text-[#FF5A48]">
               却下理由: {post.reject_reason}
             </div>
           )}
@@ -101,7 +101,7 @@ export function ReviewCard({ post, tournamentStartsAt, tournamentEndsAt, onActio
                 value={rejectReason}
                 onChange={(e) => setRejectReason(e.target.value)}
                 placeholder="却下理由(任意・参加者に表示されます)"
-                className="w-full border border-white/15 bg-white/5 text-[#E8F1F8] placeholder-gray-500 rounded-xl p-3 text-sm resize-none focus:outline-none focus:ring-2 focus:ring-red-400"
+                className="w-full border border-[#F2F4EF]/15 bg-[#0A0B09] text-[#F2F4EF] placeholder-[#5A5F56] rounded-sm p-3 text-sm resize-none focus:outline-none focus:border-[#FF5A48]"
                 rows={3}
               />
               <div className="flex gap-2">
@@ -122,7 +122,7 @@ export function ReviewCard({ post, tournamentStartsAt, tournamentEndsAt, onActio
                 onClick={() => handleAction('approve')}
                 loading={loading}
               >
-                ✓ 承認
+                承認
               </Button>
               <Button
                 variant="danger"
@@ -131,7 +131,7 @@ export function ReviewCard({ post, tournamentStartsAt, tournamentEndsAt, onActio
                 onClick={() => setShowRejectForm(true)}
                 disabled={loading}
               >
-                ✕ 却下
+                却下
               </Button>
             </div>
           ) : (
@@ -143,7 +143,7 @@ export function ReviewCard({ post, tournamentStartsAt, tournamentEndsAt, onActio
                 onClick={() => (post.status === 'approved' ? setShowRejectForm(true) : handleAction('approve'))}
                 disabled={loading}
               >
-                {post.status === 'approved' ? '↩ 却下に変更' : '↩ 承認に変更'}
+                {post.status === 'approved' ? '却下に変更' : '承認に変更'}
               </Button>
             </div>
           )}
@@ -152,7 +152,7 @@ export function ReviewCard({ post, tournamentStartsAt, tournamentEndsAt, onActio
 
       {imgOpen && (
         <div
-          className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-black/95 flex items-center justify-center p-4"
           onClick={() => setImgOpen(false)}
         >
           <Image
@@ -160,7 +160,7 @@ export function ReviewCard({ post, tournamentStartsAt, tournamentEndsAt, onActio
             alt={`${post.participant_name}の釣果`}
             width={800}
             height={600}
-            className="max-w-full max-h-[90vh] rounded-2xl object-contain"
+            className="max-w-full max-h-[90vh] rounded-sm object-contain"
             unoptimized
           />
         </div>

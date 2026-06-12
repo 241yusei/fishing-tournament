@@ -46,33 +46,33 @@ export default async function AdminDashboardPage() {
 
   return (
     <div className="min-h-screen">
-      <header className="px-4 pt-12 pb-6">
-        <div className="max-w-2xl mx-auto flex items-center justify-between">
+      <header className="border-b border-[#F2F4EF]/10">
+        <div className="max-w-2xl mx-auto px-4 pt-12 pb-6 flex items-end justify-between">
           <div>
-            <p className="text-[10px] font-black tracking-[0.3em] text-cyan-400">ADMIN</p>
-            <h1 className="text-2xl font-black tracking-tight">
-              🎣 <span className="text-gradient">管理ダッシュボード</span>
+            <p className="label">ADMIN CONSOLE</p>
+            <h1 className="font-display text-5xl leading-none mt-1 text-[#F2F4EF]">
+              DASH<span className="text-[#D4FF3F]">BOARD</span>
             </h1>
-            <p className="text-gray-500 text-xs mt-1">{user.email}</p>
+            <p className="text-[#5A5F56] text-xs mt-2">{user.email}</p>
           </div>
           <Link href="/admin/tournaments/new">
-            <Button variant="primary" size="sm">＋ 大会作成</Button>
+            <Button variant="primary" size="sm">+ 大会作成</Button>
           </Link>
         </div>
       </header>
 
-      <main className="px-4 pb-12 max-w-2xl mx-auto space-y-4">
+      <main className="px-4 py-6 max-w-2xl mx-auto space-y-3">
         {totalPending > 0 && (
-          <div className="glass rounded-xl px-4 py-3 border-amber-400/40 flex items-center gap-2 text-sm font-bold text-amber-300">
-            ⚠️ 全大会で審査待ちが {totalPending} 件あります
+          <div className="border border-amber-300/50 bg-amber-300/5 px-4 py-3 text-sm font-bold text-amber-300">
+            審査待ちが合計 {totalPending} 件あります
           </div>
         )}
 
         {(!tournaments || tournaments.length === 0) ? (
-          <div className="text-center py-16 text-gray-500">
-            <p className="text-5xl mb-4 animate-float">📋</p>
-            <p className="font-bold text-gray-300">大会がまだ作成されていません</p>
-            <Link href="/admin/tournaments/new" className="mt-4 inline-block">
+          <div className="text-center py-20">
+            <p className="font-display text-5xl text-[#1E211C]">NO GAMES</p>
+            <p className="text-sm text-[#878E83] mt-2">大会がまだ作成されていません</p>
+            <Link href="/admin/tournaments/new" className="mt-5 inline-block">
               <Button size="md">最初の大会を作成する</Button>
             </Link>
           </div>
@@ -81,19 +81,19 @@ export default async function AdminDashboardPage() {
             const pending = pendingByTournament[t.id] ?? 0
             const participants = participantsByTournament[t.id] ?? 0
             return (
-              <div key={t.id} className="glass rounded-2xl p-5">
+              <div key={t.id} className="panel rounded-sm p-5">
                 <div className="flex items-start justify-between gap-3 mb-2">
                   <div className="flex-1 min-w-0">
-                    <h2 className="text-lg font-black text-white truncate">{t.name}</h2>
-                    <p className="text-xs text-gray-500 mt-1">
-                      {formatDate(t.starts_at)} 〜 {formatDate(t.ends_at)}・参加 {participants} 人
+                    <h2 className="text-lg font-black text-[#F2F4EF] truncate">{t.name}</h2>
+                    <p className="text-[11px] text-[#5A5F56] mt-1 tracking-wide">
+                      {formatDate(t.starts_at)} — {formatDate(t.ends_at)}・参加 {participants} 人
                     </p>
                   </div>
                   <Badge variant={t.status as 'active' | 'ended' | 'draft'} />
                 </div>
                 {pending > 0 && (
-                  <div className="bg-amber-400/10 border border-amber-400/30 text-amber-300 rounded-lg px-3 py-2 text-sm font-bold mb-3">
-                    ⚠️ 審査待ち: {pending}件
+                  <div className="border border-amber-300/40 text-amber-300 px-3 py-2 text-sm font-bold mb-3">
+                    審査待ち: {pending}件
                   </div>
                 )}
                 <div className="flex gap-2">

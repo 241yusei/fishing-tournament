@@ -1,27 +1,27 @@
 @import "tailwindcss";
 
 :root {
-  --background: #060E1C;
-  --surface: #0B1830;
-  --foreground: #E8F1F8;
-  --primary: #22D3EE;
-  --primary-deep: #0E7490;
-  --accent: #FBBF24;
-  --accent-deep: #F59E0B;
+  --background: #0A0B09;
+  --panel: #121410;
+  --foreground: #F2F4EF;
+  --muted: #878E83;
+  --line: rgba(242, 244, 239, 0.1);
+  --volt: #D4FF3F;
+  --volt-dim: #A8CC32;
+  --danger: #FF5A48;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-volt: var(--volt);
+  --color-panel: var(--panel);
   --font-sans: var(--font-noto), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-bebas), var(--font-noto), sans-serif;
 }
 
 body {
-  background:
-    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(34, 211, 238, 0.13), transparent),
-    radial-gradient(ellipse 60% 40% at 90% 110%, rgba(14, 116, 144, 0.18), transparent),
-    var(--background);
-  background-attachment: fixed;
+  background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
   -webkit-tap-highlight-color: transparent;
@@ -32,75 +32,59 @@ body {
   padding-bottom: env(safe-area-inset-bottom);
 }
 
-/* ガラスカード */
-.glass {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+/* コンデンス表示用(数字・英字見出し) */
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
 }
 
-/* グラデーション文字 */
-.text-gradient {
-  background: linear-gradient(120deg, #67E8F9 0%, #22D3EE 45%, #38BDF8 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+/* マイクロラベル */
+.label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 
-.text-gradient-gold {
-  background: linear-gradient(120deg, #FDE68A 0%, #FBBF24 50%, #F59E0B 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+/* パネル(フラット・ヘアライン) */
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
 }
 
-/* CTAグロー */
-.glow-cyan {
-  box-shadow: 0 0 24px rgba(34, 211, 238, 0.35), 0 4px 16px rgba(0, 0, 0, 0.4);
+/* ボルトの斜めカットタグ */
+.clip-tag {
+  clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
 }
 
-.glow-gold {
-  box-shadow: 0 0 28px rgba(251, 191, 36, 0.3), 0 4px 16px rgba(0, 0, 0, 0.4);
-}
-
-/* エントランスアニメーション */
+/* エントランス */
 @keyframes fade-up {
-  from { opacity: 0; transform: translateY(14px); }
+  from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
 .animate-fade-up {
-  animation: fade-up 0.5s ease-out both;
+  animation: fade-up 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 /* LIVEドット */
 @keyframes live-pulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.4; transform: scale(0.8); }
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
 }
 
 .animate-live {
-  animation: live-pulse 1.6s ease-in-out infinite;
+  animation: live-pulse 1.4s ease-in-out infinite;
 }
 
-/* 金メダルのきらめき */
-@keyframes shimmer {
-  0% { background-position: -200% center; }
-  100% { background-position: 200% center; }
-}
-
-.animate-shimmer {
-  background-size: 200% auto;
-  animation: shimmer 3s linear infinite;
-}
-
-/* ゆらゆら浮遊（空状態の魚など） */
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
-}
-
-.animate-float {
-  animation: float 3s ease-in-out infinite;
+/* 走査線(ヘッダー装飾) */
+.scanline {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 5px,
+    rgba(212, 255, 63, 0.06) 5px,
+    rgba(212, 255, 63, 0.06) 6px
+  );
 }

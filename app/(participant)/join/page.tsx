@@ -43,22 +43,21 @@ function JoinForm() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <header className="relative overflow-hidden px-4 pt-14 pb-8">
-        <div className="absolute -top-20 left-1/2 -translate-x-1/2 w-[480px] h-[280px] rounded-full bg-cyan-400/10 blur-3xl pointer-events-none" />
-        <div className="max-w-lg mx-auto relative">
-          <p className="text-[11px] font-black tracking-[0.3em] text-cyan-400 mb-1">ENTRY</p>
-          <h1 className="text-3xl font-black tracking-tight">
-            🎣 <span className="text-gradient">大会に参加する</span>
+      <header className="border-b border-[#F2F4EF]/10">
+        <div className="max-w-lg mx-auto px-4 pt-14 pb-8">
+          <p className="label">ENTRY</p>
+          <h1 className="font-display text-5xl leading-none mt-2 text-[#F2F4EF]">
+            JOIN THE <span className="text-[#D4FF3F]">BATTLE</span>
           </h1>
-          <p className="text-gray-400 text-sm mt-2">お名前と大会パスワードを入力してください</p>
+          <p className="text-sm text-[#878E83] mt-3">お名前と大会パスワードを入力してください</p>
         </div>
       </header>
 
-      <main className="flex-1 px-4 pt-4 max-w-lg mx-auto w-full">
-        <form onSubmit={handleSubmit} className="glass rounded-2xl p-5 space-y-5 animate-fade-up">
+      <main className="flex-1 px-4 pt-8 max-w-lg mx-auto w-full">
+        <form onSubmit={handleSubmit} className="space-y-6 animate-fade-up">
           <Input
             id="name"
-            label="お名前"
+            label="NAME — お名前"
             placeholder="例: 山田 太郎"
             value={name}
             onChange={(e) => setName(e.target.value)}
@@ -66,22 +65,22 @@ function JoinForm() {
           />
           <Input
             id="password"
-            label="大会パスワード"
+            label="PASSWORD — 大会パスワード"
             type="password"
             placeholder="釣具店から受け取ったパスワード"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
           />
           {error && (
-            <div className="bg-red-400/10 border border-red-400/30 text-red-300 rounded-xl px-4 py-3 text-sm">
+            <div className="border border-[#FF5A48]/50 text-[#FF5A48] px-4 py-3 text-sm">
               {error}
             </div>
           )}
           <Button type="submit" size="lg" className="w-full" loading={loading}>
-            ⚡ エントリーする
+            エントリーする
           </Button>
         </form>
-        <p className="text-center text-sm text-gray-500 mt-6">
+        <p className="text-center text-xs text-[#5A5F56] mt-6 tracking-wide">
           パスワードは店頭でお受け取りいただけます
         </p>
       </main>

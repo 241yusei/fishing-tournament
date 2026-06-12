@@ -1,5 +1,4 @@
 import Link from 'next/link'
-import { Card } from '@/components/ui/Card'
 import { Badge } from '@/components/ui/Badge'
 import { formatDate } from '@/lib/utils'
 import { Tournament } from '@/lib/types'
@@ -32,62 +31,57 @@ export default async function HomePage() {
 
   return (
     <div className="min-h-screen">
-      <header className="relative overflow-hidden px-4 pt-14 pb-10">
-        <div className="absolute -top-20 left-1/2 -translate-x-1/2 w-[480px] h-[280px] rounded-full bg-cyan-400/10 blur-3xl pointer-events-none" />
-        <div className="max-w-lg mx-auto relative">
-          <p className="text-[11px] font-black tracking-[0.3em] text-cyan-400 mb-1">FISHING BATTLE</p>
-          <h1 className="text-4xl font-black tracking-tight leading-tight">
-            🎣 <span className="text-gradient">釣り大会</span>
+      <header className="border-b border-[#F2F4EF]/10">
+        <div className="max-w-lg mx-auto px-4 pt-14 pb-8 relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-40 h-full scanline pointer-events-none" />
+          <p className="label">FISHING TOURNAMENT</p>
+          <h1 className="font-display text-7xl leading-[0.9] mt-2">
+            <span className="text-[#F2F4EF]">FISH</span>
+            <br />
+            <span className="text-[#D4FF3F]">BATTLE</span>
           </h1>
-          <p className="text-gray-400 text-sm mt-2">
-            釣果を投稿してランキングの頂点を目指せ
+          <p className="text-sm text-[#878E83] mt-3 font-medium">
+            釣果を投稿して、ランキングの頂点を獲れ。
           </p>
         </div>
       </header>
 
-      <main className="px-4 pb-12 max-w-lg mx-auto space-y-4">
+      <main className="px-4 py-8 max-w-lg mx-auto space-y-3">
         {isSetupNeeded ? (
-          <Card className="p-6 space-y-4 border-amber-400/30">
-            <div className="flex items-center gap-3">
-              <span className="text-3xl">⚙️</span>
-              <div>
-                <p className="font-bold text-white">セットアップが必要です</p>
-                <p className="text-sm text-gray-400">Supabase の設定をして本番環境を構築してください</p>
-              </div>
-            </div>
-            <ol className="text-sm text-gray-400 space-y-2 list-decimal list-inside">
+          <div className="panel rounded-sm p-6 space-y-4">
+            <p className="label text-amber-300">SETUP REQUIRED</p>
+            <p className="font-bold text-[#F2F4EF]">Supabase の設定をして本番環境を構築してください</p>
+            <ol className="text-sm text-[#878E83] space-y-2 list-decimal list-inside">
               <li>app.supabase.com でプロジェクトを作成</li>
-              <li><code className="bg-white/10 px-1 rounded">.env.local.example</code> → <code className="bg-white/10 px-1 rounded">.env.local</code> にコピーして入力</li>
-              <li><code className="bg-white/10 px-1 rounded">supabase/migrations/</code> の SQL を順番に実行</li>
-              <li>管理者アカウントを <code className="bg-white/10 px-1 rounded">admin_profiles</code> テーブルに登録</li>
+              <li><code className="bg-white/10 px-1">.env.local.example</code> → <code className="bg-white/10 px-1">.env.local</code> にコピーして入力</li>
+              <li><code className="bg-white/10 px-1">supabase/migrations/</code> の SQL を順番に実行</li>
+              <li>管理者アカウントを <code className="bg-white/10 px-1">admin_profiles</code> テーブルに登録</li>
             </ol>
-            <Link href="/admin" className="block">
-              <div className="glass rounded-xl px-4 py-3 text-sm text-cyan-300 font-bold text-center hover:bg-white/10 transition-colors">
-                → 管理者ページを確認する
-              </div>
+            <Link href="/admin" className="block border border-[#F2F4EF]/20 px-4 py-3 text-sm text-[#D4FF3F] font-bold text-center hover:border-[#D4FF3F] transition-colors">
+              管理者ページを確認する →
             </Link>
-          </Card>
+          </div>
         ) : tournaments.length === 0 ? (
-          <div className="text-center py-16 text-gray-500">
-            <p className="text-5xl mb-4 animate-float">🎣</p>
-            <p className="text-lg font-bold text-gray-300">現在開催中の大会はありません</p>
-            <Link href="/admin/dashboard" className="mt-4 inline-block text-sm text-cyan-400 underline">
+          <div className="text-center py-20">
+            <p className="font-display text-5xl text-[#1E211C]">NO GAMES</p>
+            <p className="text-sm text-[#878E83] mt-2">現在開催中の大会はありません</p>
+            <Link href="/admin/dashboard" className="mt-4 inline-block text-sm text-[#D4FF3F] underline underline-offset-4">
               管理者ページで大会を作成する
             </Link>
           </div>
         ) : (
           <>
             {active.length > 0 && (
-              <p className="text-xs font-black tracking-widest text-cyan-400 pt-2">⚡ ENTRY OPEN — 開催中の大会</p>
+              <p className="label pt-2 pb-1 text-[#D4FF3F]">— ENTRY OPEN</p>
             )}
             {active.map((t, i) => (
-              <TournamentCard key={t.id} t={t} delay={i * 0.08} />
+              <TournamentCard key={t.id} t={t} delay={i * 0.06} />
             ))}
             {ended.length > 0 && (
-              <p className="text-xs font-black tracking-widest text-gray-500 pt-4">ARCHIVES — 終了した大会</p>
+              <p className="label pt-6 pb-1">— ARCHIVES</p>
             )}
             {ended.map((t, i) => (
-              <TournamentCard key={t.id} t={t} delay={i * 0.08} />
+              <TournamentCard key={t.id} t={t} delay={i * 0.06} />
             ))}
           </>
         )}
@@ -100,27 +94,27 @@ function TournamentCard({ t, delay }: { t: Tournament; delay: number }) {
   const isActive = t.status === 'active'
   return (
     <Link href={`/join?tournamentId=${t.id}`} className="block animate-fade-up" style={{ animationDelay: `${delay}s` }}>
-      <Card
-        className={`p-5 transition-all cursor-pointer active:scale-[0.98] hover:bg-white/10 ${
-          isActive ? 'border-cyan-400/30' : 'opacity-70'
+      <div
+        className={`panel rounded-sm p-5 transition-colors active:scale-[0.99] ${
+          isActive ? 'hover:border-[#D4FF3F]/60' : 'opacity-50 hover:opacity-80'
         }`}
       >
         <div className="flex items-start justify-between gap-3">
           <div className="flex-1 min-w-0">
-            <h2 className="text-lg font-black text-white truncate">{t.name}</h2>
+            <h2 className="text-lg font-black text-[#F2F4EF] leading-snug">{t.name}</h2>
             {t.description && (
-              <p className="text-sm text-gray-400 mt-1 line-clamp-2">{t.description}</p>
+              <p className="text-sm text-[#878E83] mt-1 line-clamp-2">{t.description}</p>
             )}
-            <p className="text-xs text-gray-500 mt-2">
-              📅 {formatDate(t.starts_at)} 〜 {formatDate(t.ends_at)}
+            <p className="text-[11px] text-[#5A5F56] mt-3 font-medium tracking-wide">
+              {formatDate(t.starts_at)} — {formatDate(t.ends_at)}
             </p>
           </div>
           <Badge variant={t.status as 'active' | 'ended' | 'draft'} className="flex-shrink-0" />
         </div>
         {isActive && (
-          <p className="mt-3 text-sm font-bold text-cyan-300">→ タップしてエントリー</p>
+          <p className="mt-3 text-xs font-black tracking-[0.2em] text-[#D4FF3F]">ENTRY →</p>
         )}
-      </Card>
+      </div>
     </Link>
   )
 }
