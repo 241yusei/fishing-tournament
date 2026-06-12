@@ -9,6 +9,8 @@ function JoinForm() {
   const searchParams = useSearchParams()
   const router = useRouter()
   const tournamentId = searchParams.get('tournamentId') ?? ''
+  // どの画面から来たか（投稿/マイ釣果）。成功後にそこへ戻す。
+  const next = searchParams.get('next') ?? ''
 
   const [name, setName] = useState('')
   const [password, setPassword] = useState('')
@@ -33,7 +35,11 @@ function JoinForm() {
         setError(data.error ?? 'エラーが発生しました')
         return
       }
-      router.push(`/tournament/${tournamentId}`)
+      const dest =
+        next === 'post' ? `/tournament/${tournamentId}/post`
+        : next === 'my' ? `/tournament/${tournamentId}/my`
+        : `/tournament/${tournamentId}`
+      router.push(dest)
     } catch {
       setError('通信エラーが発生しました')
     } finally {

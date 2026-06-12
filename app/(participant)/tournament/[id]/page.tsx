@@ -16,8 +16,6 @@ export default async function TournamentTopPage({
   params: Promise<{ id: string }>
 }) {
   const { id } = await params
-  const session = await getTournamentSession(id)
-  if (!session.valid) redirect(`/join?tournamentId=${id}`)
 
   const supabase = createAdminClient()
   const { data: tournament } = await supabase
@@ -29,6 +27,11 @@ export default async function TournamentTopPage({
   if (!tournament) redirect('/')
 
   const t = tournament as Tournament
+
+  // 閲覧はパスワード不要。セッションがあれば「エントリー済み」として投稿導線を出す。
+  const session = await getTournamentSession(id)
+  const isEntered = session.valid
+  const isActive = t.status === 'active'
 
   return (
     <div className="max-w-lg mx-auto">
@@ -53,9 +56,11 @@ export default async function TournamentTopPage({
             ))}
           </div>
         )}
-        <p className="mt-4 text-sm font-bold text-[#F2F4EF]">
-          <span className="text-[#D4FF3F]">{session.participantName}</span> — エントリー中
-        </p>
+        {isEntered && (
+          <p className="mt-4 text-sm font-bold text-[#F2F4EF]">
+            <span className="text-[#D4FF3F]">{session.participantName}</span> — エントリー中
+          </p>
+        )}
       </header>
 
       <div className="px-4 pt-5 pb-4 space-y-5">
@@ -65,28 +70,50 @@ export default async function TournamentTopPage({
         </div>
 
         <div className="space-y-3 animate-fade-up" style={{ animationDelay: '0.16s' }}>
-          {t.status === 'active' ? (
+          {!isActive ? (
+            <div className="panel rounded-sm px-4 py-3 text-center text-sm text-[#878E83]">
+              この大会の投稿受付は終了しました
+            </div>
+          ) : isEntered ? (
             <Link href={`/tournament/${id}/post`} className="block">
               <Button variant="gold" size="lg" className="w-full justify-center">
                 釣果を投稿する
               </Button>
             </Link>
           ) : (
-            <div className="panel rounded-sm px-4 py-3 text-center text-sm text-[#878E83]">
-              この大会の投稿受付は終了しました
-            </div>
+            <Link href={`/join?tournamentId=${id}&next=post`} className="block">
+              <Button variant="gold" size="lg" className="w-full justify-center">
+                エントリーして投稿する
+              </Button>
+            </Link>
           )}
+
           <Link href={`/tournament/${id}/ranking`} className="block">
             <Button variant="secondary" size="lg" className="w-full justify-center">
               ランキングを見る
             </Button>
           </Link>
-          <Link href={`/tournament/${id}/my`} className="block">
-            <Button variant="ghost" size="md" className="w-full justify-center">
-              自分の釣果一覧
-            </Button>
-          </Link>
+
+          {isEntered ? (
+            <Link href={`/tournament/${id}/my`} className="block">
+              <Button variant="ghost" size="md" className="w-full justify-center">
+                自分の釣果一覧
+              </Button>
+            </Link>
+          ) : (
+            <Link href={`/tournament/${id}/info`} className="block">
+              <Button variant="ghost" size="md" className="w-full justify-center">
+                大会情報・ルールを見る
+              </Button>
+            </Link>
+          )}
         </div>
+
+        {!isEntered && isActive && (
+          <p className="text-center text-[11px] text-[#5A5F56] animate-fade-up" style={{ animationDelay: '0.24s' }}>
+            閲覧は自由・釣果の投稿には店頭で配布されるパスワードが必要です
+          </p>
+        )}
       </div>
     </div>
   )

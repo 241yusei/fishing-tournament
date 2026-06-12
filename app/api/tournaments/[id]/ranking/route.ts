@@ -1,17 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createAdminClient } from '@/lib/supabase/admin'
-import { getTournamentSession } from '@/lib/auth/tournament-session'
 
+// ランキングは誰でも閲覧可（パスワード不要）。投稿だけがパスワードで保護される。
 export async function GET(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
   const { id: tournamentId } = await params
-
-  const session = await getTournamentSession(tournamentId)
-  if (!session.valid) {
-    return NextResponse.json({ error: '認証が必要です' }, { status: 401 })
-  }
 
   const supabase = createAdminClient()
   const { data, error } = await supabase

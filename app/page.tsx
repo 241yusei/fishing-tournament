@@ -93,7 +93,7 @@ export default async function HomePage() {
 function TournamentCard({ t, delay }: { t: Tournament; delay: number }) {
   const isActive = t.status === 'active'
   return (
-    <Link href={`/join?tournamentId=${t.id}`} className="block animate-fade-up" style={{ animationDelay: `${delay}s` }}>
+    <Link href={`/tournament/${t.id}`} className="block animate-fade-up" style={{ animationDelay: `${delay}s` }}>
       <div
         className={`panel rounded-sm p-5 transition-colors active:scale-[0.99] ${
           isActive ? 'hover:border-[#D4FF3F]/60' : 'opacity-50 hover:opacity-80'
@@ -111,9 +111,9 @@ function TournamentCard({ t, delay }: { t: Tournament; delay: number }) {
           </div>
           <Badge variant={t.status as 'active' | 'ended' | 'draft'} className="flex-shrink-0" />
         </div>
-        {isActive && (
-          <p className="mt-3 text-xs font-black tracking-[0.2em] text-[#D4FF3F]">ENTRY →</p>
-        )}
+        <p className={`mt-3 text-xs font-black tracking-[0.2em] ${isActive ? 'text-[#D4FF3F]' : 'text-[#5A5F56]'}`}>
+          {isActive ? 'VIEW & ENTRY →' : 'RESULT →'}
+        </p>
       </div>
     </Link>
   )

@@ -13,18 +13,19 @@ export default async function TournamentInfoPage({
   params: Promise<{ id: string }>
 }) {
   const { id } = await params
-  const session = await getTournamentSession(id)
-  if (!session.valid) redirect(`/join?tournamentId=${id}`)
 
   const supabase = createAdminClient()
   const { data: tournament } = await supabase
     .from('tournaments')
-    .select('*')
+    .select('id, name, description, starts_at, ends_at, status, target_fish')
     .eq('id', id)
     .single()
 
   if (!tournament) redirect('/')
   const t = tournament as Tournament
+
+  // 閲覧はパスワード不要。参加者名はエントリー済みの場合のみ表示。
+  const session = await getTournamentSession(id)
 
   return (
     <div className="max-w-lg mx-auto">
@@ -68,10 +69,12 @@ export default async function TournamentInfoPage({
             <p className="label">STATUS</p>
             <Badge variant={t.status as 'active' | 'ended'} />
           </div>
-          <div>
-            <p className="label">ANGLER</p>
-            <p className="text-base font-black text-[#D4FF3F] mt-1">{session.participantName}</p>
-          </div>
+          {session.valid && (
+            <div>
+              <p className="label">ANGLER</p>
+              <p className="text-base font-black text-[#D4FF3F] mt-1">{session.participantName}</p>
+            </div>
+          )}
         </div>
 
         <div className="panel rounded-sm p-5 animate-fade-up" style={{ animationDelay: '0.08s' }}>
