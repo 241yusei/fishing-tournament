@@ -9,7 +9,7 @@ export default async function TournamentLayout({
 }) {
   const { id } = await params
   return (
-    <div className="min-h-screen bg-[#FAFBF9] pb-20">
+    <div className="min-h-screen pb-24">
       {children}
       <BottomNav tournamentId={id} />
     </div>

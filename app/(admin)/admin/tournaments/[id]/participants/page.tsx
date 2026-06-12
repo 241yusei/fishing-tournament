@@ -26,38 +26,43 @@ export default function ParticipantsPage({ params }: { params: Promise<{ id: str
   }
 
   return (
-    <div className="min-h-screen bg-[#FAFBF9]">
-      <header className="bg-[#2E7D7E] text-white px-4 pt-10 pb-6">
+    <div className="min-h-screen">
+      <header className="px-4 pt-12 pb-6">
         <div className="max-w-2xl mx-auto flex items-center justify-between">
-          <h1 className="text-xl font-bold">参加者一覧</h1>
-          <Button variant="secondary" size="sm" className="border-white text-white hover:bg-white/10" onClick={downloadCsv}>
+          <div>
+            <p className="text-[10px] font-black tracking-[0.3em] text-cyan-400">ADMIN</p>
+            <h1 className="text-2xl font-black tracking-tight">
+              <span className="text-gradient">参加者一覧</span>
+            </h1>
+          </div>
+          <Button variant="secondary" size="sm" onClick={downloadCsv}>
             CSV出力
           </Button>
         </div>
       </header>
 
-      <main className="px-4 py-6 max-w-2xl mx-auto">
-        {loading && <p className="text-center py-16 text-gray-400 animate-pulse">読み込み中...</p>}
+      <main className="px-4 pb-12 max-w-2xl mx-auto">
+        {loading && <p className="text-center py-16 text-gray-500 animate-pulse">読み込み中...</p>}
 
-        <p className="text-sm text-gray-500 mb-4">参加者数: {participants.length}人</p>
+        <p className="text-sm text-gray-400 mb-4 font-bold">参加者数: {participants.length}人</p>
 
-        <div className="bg-white rounded-2xl border border-gray-100 overflow-hidden">
+        <div className="glass rounded-2xl overflow-hidden">
           {participants.map((p, i) => (
             <div
               key={i}
-              className="flex items-center justify-between px-5 py-4 border-b last:border-0 border-gray-50"
+              className="flex items-center justify-between px-5 py-4 border-b last:border-0 border-white/5"
             >
               <div className="flex items-center gap-3">
-                <span className="w-8 h-8 rounded-full bg-[#2E7D7E]/10 text-[#2E7D7E] flex items-center justify-center text-sm font-bold">
+                <span className="w-8 h-8 rounded-full bg-cyan-400/15 text-cyan-300 flex items-center justify-center text-sm font-black">
                   {i + 1}
                 </span>
-                <p className="font-medium text-[#2C2C2C]">{p.participant_name}</p>
+                <p className="font-bold text-white">{p.participant_name}</p>
               </div>
-              <p className="text-xs text-gray-400">{formatDateTime(p.joined_at)}</p>
+              <p className="text-xs text-gray-500">{formatDateTime(p.joined_at)}</p>
             </div>
           ))}
           {!loading && participants.length === 0 && (
-            <p className="text-center py-12 text-gray-400">参加者がいません</p>
+            <p className="text-center py-12 text-gray-500">参加者がいません</p>
           )}
         </div>
       </main>

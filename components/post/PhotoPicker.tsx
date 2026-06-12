@@ -47,14 +47,14 @@ export function PhotoPicker({ onSelect }: PhotoPickerProps) {
         onChange={handleChange}
       />
       {preview ? (
-        <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-gray-100">
+        <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-white/5 ring-2 ring-cyan-400/40 ring-offset-2 ring-offset-[#060E1C]">
           <Image src={preview} alt="釣果写真" fill className="object-cover" unoptimized />
           <button
             onClick={() => {
               setPreview(null)
               if (inputRef.current) inputRef.current.value = ''
             }}
-            className="absolute top-3 right-3 bg-black/50 text-white rounded-full w-9 h-9 flex items-center justify-center text-lg"
+            className="absolute top-3 right-3 bg-black/60 text-white rounded-full w-9 h-9 flex items-center justify-center text-lg"
           >
             ✕
           </button>
@@ -63,10 +63,10 @@ export function PhotoPicker({ onSelect }: PhotoPickerProps) {
         <button
           onClick={() => inputRef.current?.click()}
           disabled={processing}
-          className="w-full aspect-[4/3] rounded-2xl border-2 border-dashed border-[#2E7D7E] bg-[#2E7D7E]/5 flex flex-col items-center justify-center gap-3 text-[#2E7D7E] hover:bg-[#2E7D7E]/10 transition-colors"
+          className="w-full aspect-[4/3] rounded-2xl border-2 border-dashed border-cyan-400/40 bg-cyan-400/5 flex flex-col items-center justify-center gap-3 text-cyan-300 hover:bg-cyan-400/10 transition-colors"
         >
-          <span className="text-5xl">📷</span>
-          <span className="text-base font-semibold">写真を撮影する</span>
+          <span className="text-5xl animate-float">📷</span>
+          <span className="text-base font-bold">写真を撮影する</span>
           <span className="text-sm text-gray-500">タップしてカメラを起動</span>
         </button>
       )}
@@ -74,7 +74,7 @@ export function PhotoPicker({ onSelect }: PhotoPickerProps) {
         <Button
           variant="ghost"
           size="sm"
-          className="w-full mt-2 text-gray-500"
+          className="w-full mt-2"
           onClick={() => {
             if (inputRef.current) {
               inputRef.current.removeAttribute('capture')
@@ -88,7 +88,7 @@ export function PhotoPicker({ onSelect }: PhotoPickerProps) {
         </Button>
       )}
       {processing && (
-        <p className="text-center text-sm text-gray-500 mt-2 animate-pulse">写真を処理中...</p>
+        <p className="text-center text-sm text-gray-400 mt-2 animate-pulse">写真を処理中...</p>
       )}
     </div>
   )

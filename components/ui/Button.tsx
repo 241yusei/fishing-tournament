@@ -2,20 +2,21 @@ import { ButtonHTMLAttributes, forwardRef } from 'react'
 import { cn } from '@/lib/utils'
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'secondary' | 'danger' | 'ghost'
+  variant?: 'primary' | 'secondary' | 'danger' | 'ghost' | 'gold'
   size?: 'sm' | 'md' | 'lg'
   loading?: boolean
 }
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant = 'primary', size = 'md', loading, children, disabled, ...props }, ref) => {
-    const base = 'inline-flex items-center justify-center font-semibold rounded-xl transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed'
+    const base = 'inline-flex items-center justify-center font-bold rounded-xl transition-all active:scale-[0.97] focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#060E1C] disabled:opacity-50 disabled:cursor-not-allowed'
 
     const variants = {
-      primary: 'bg-[#2E7D7E] text-white hover:bg-[#256667] focus-visible:ring-[#2E7D7E]',
-      secondary: 'bg-white text-[#2E7D7E] border-2 border-[#2E7D7E] hover:bg-[#2E7D7E]/10',
-      danger: 'bg-red-600 text-white hover:bg-red-700 focus-visible:ring-red-500',
-      ghost: 'bg-transparent text-[#2C2C2C] hover:bg-gray-100',
+      primary: 'bg-gradient-to-r from-cyan-500 to-sky-500 text-[#04121F] hover:from-cyan-400 hover:to-sky-400 glow-cyan focus-visible:ring-cyan-400',
+      gold: 'bg-gradient-to-r from-amber-400 to-yellow-500 text-[#1F1303] hover:from-amber-300 hover:to-yellow-400 glow-gold focus-visible:ring-amber-400',
+      secondary: 'glass text-cyan-300 hover:bg-white/10 focus-visible:ring-cyan-400',
+      danger: 'bg-red-500/90 text-white hover:bg-red-500 focus-visible:ring-red-400',
+      ghost: 'bg-transparent text-gray-300 hover:bg-white/5 focus-visible:ring-white/30',
     }
 
     const sizes = {

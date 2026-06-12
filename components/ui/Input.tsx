@@ -11,7 +11,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
     return (
       <div className="w-full">
         {label && (
-          <label htmlFor={id} className="block text-base font-medium text-[#2C2C2C] mb-1">
+          <label htmlFor={id} className="block text-sm font-bold text-gray-300 mb-1.5 tracking-wide">
             {label}
           </label>
         )}
@@ -19,14 +19,14 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
           ref={ref}
           id={id}
           className={cn(
-            'w-full h-12 px-4 text-base rounded-xl border bg-white text-[#2C2C2C] placeholder-gray-400',
-            'focus:outline-none focus:ring-2 focus:ring-[#2E7D7E] focus:border-transparent',
-            error ? 'border-red-400' : 'border-gray-300',
+            'w-full h-12 px-4 text-base rounded-xl border bg-white/5 text-[#E8F1F8] placeholder-gray-500',
+            'focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:border-transparent transition-shadow',
+            error ? 'border-red-400/60' : 'border-white/15',
             className
           )}
           {...props}
         />
-        {error && <p className="mt-1 text-sm text-red-600">{error}</p>}
+        {error && <p className="mt-1 text-sm text-red-400">{error}</p>}
       </div>
     )
   }

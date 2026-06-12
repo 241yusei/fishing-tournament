@@ -12,23 +12,26 @@ const labels: Record<BadgeVariant, string> = {
 }
 
 const styles: Record<BadgeVariant, string> = {
-  pending: 'bg-yellow-100 text-yellow-800',
-  approved: 'bg-green-100 text-green-800',
-  rejected: 'bg-red-100 text-red-800',
-  active: 'bg-[#2E7D7E]/10 text-[#2E7D7E]',
-  ended: 'bg-gray-100 text-gray-600',
-  draft: 'bg-gray-100 text-gray-500',
+  pending: 'bg-amber-400/15 text-amber-300 border border-amber-400/30',
+  approved: 'bg-emerald-400/15 text-emerald-300 border border-emerald-400/30',
+  rejected: 'bg-red-400/15 text-red-300 border border-red-400/30',
+  active: 'bg-cyan-400/15 text-cyan-300 border border-cyan-400/40',
+  ended: 'bg-white/10 text-gray-300 border border-white/15',
+  draft: 'bg-white/10 text-gray-400 border border-white/15',
 }
 
 export function Badge({ variant, className }: { variant: BadgeVariant; className?: string }) {
   return (
     <span
       className={cn(
-        'inline-flex items-center px-3 py-1 rounded-full text-sm font-medium',
+        'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold tracking-wide',
         styles[variant],
         className
       )}
     >
+      {variant === 'active' && (
+        <span className="w-1.5 h-1.5 rounded-full bg-cyan-300 animate-live" />
+      )}
       {labels[variant]}
     </span>
   )

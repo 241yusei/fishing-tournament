@@ -28,14 +28,16 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FAFBF9] flex items-center justify-center px-4">
+    <div className="min-h-screen flex items-center justify-center px-4">
       <div className="w-full max-w-sm">
         <div className="text-center mb-8">
-          <span className="text-5xl">🎣</span>
-          <h1 className="text-2xl font-bold text-[#2C2C2C] mt-3">管理者ログイン</h1>
-          <p className="text-sm text-gray-400 mt-1">釣り大会管理システム</p>
+          <span className="text-5xl animate-float inline-block">🎣</span>
+          <h1 className="text-2xl font-black tracking-tight mt-3">
+            <span className="text-gradient">管理者ログイン</span>
+          </h1>
+          <p className="text-sm text-gray-500 mt-1">釣り大会管理システム</p>
         </div>
-        <form onSubmit={handleLogin} className="space-y-4">
+        <form onSubmit={handleLogin} className="glass rounded-2xl p-5 space-y-4">
           <Input
             id="email"
             label="メールアドレス"
@@ -55,7 +57,7 @@ export default function AdminLoginPage() {
             autoComplete="current-password"
           />
           {error && (
-            <div className="bg-red-50 text-red-700 rounded-xl px-4 py-3 text-sm">{error}</div>
+            <div className="bg-red-400/10 border border-red-400/30 text-red-300 rounded-xl px-4 py-3 text-sm">{error}</div>
           )}
           <Button type="submit" size="lg" className="w-full" loading={loading}>
             ログイン

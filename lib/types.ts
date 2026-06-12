@@ -48,6 +48,7 @@ export interface RankingEntry {
   photo_url: string
   created_at: string
   post_id: string
+  is_new?: boolean
 }
 
 export interface AdminPost extends Post {

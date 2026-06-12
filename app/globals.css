@@ -1,10 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --background: #FAFBF9;
-  --foreground: #2C2C2C;
-  --primary: #2E7D7E;
-  --accent: #FF8C42;
+  --background: #060E1C;
+  --surface: #0B1830;
+  --foreground: #E8F1F8;
+  --primary: #22D3EE;
+  --primary-deep: #0E7490;
+  --accent: #FBBF24;
+  --accent-deep: #F59E0B;
 }
 
 @theme inline {
@@ -14,7 +17,11 @@
 }
 
 body {
-  background: var(--background);
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(34, 211, 238, 0.13), transparent),
+    radial-gradient(ellipse 60% 40% at 90% 110%, rgba(14, 116, 144, 0.18), transparent),
+    var(--background);
+  background-attachment: fixed;
   color: var(--foreground);
   font-family: var(--font-sans);
   -webkit-tap-highlight-color: transparent;
@@ -23,4 +30,77 @@ body {
 /* iPhoneのセーフエリア対応 */
 .pb-safe {
   padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* ガラスカード */
+.glass {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* グラデーション文字 */
+.text-gradient {
+  background: linear-gradient(120deg, #67E8F9 0%, #22D3EE 45%, #38BDF8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-gold {
+  background: linear-gradient(120deg, #FDE68A 0%, #FBBF24 50%, #F59E0B 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* CTAグロー */
+.glow-cyan {
+  box-shadow: 0 0 24px rgba(34, 211, 238, 0.35), 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+.glow-gold {
+  box-shadow: 0 0 28px rgba(251, 191, 36, 0.3), 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+/* エントランスアニメーション */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.5s ease-out both;
+}
+
+/* LIVEドット */
+@keyframes live-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.8); }
+}
+
+.animate-live {
+  animation: live-pulse 1.6s ease-in-out infinite;
+}
+
+/* 金メダルのきらめき */
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.animate-shimmer {
+  background-size: 200% auto;
+  animation: shimmer 3s linear infinite;
+}
+
+/* ゆらゆら浮遊（空状態の魚など） */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
 }

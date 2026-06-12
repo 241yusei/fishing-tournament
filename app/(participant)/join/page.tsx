@@ -42,14 +42,20 @@ function JoinForm() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FAFBF9] flex flex-col">
-      <header className="bg-[#2E7D7E] text-white px-4 pt-12 pb-8">
-        <h1 className="text-2xl font-bold">🎣 大会に参加する</h1>
-        <p className="text-white/70 text-sm mt-1">お名前とパスワードを入力してください</p>
+    <div className="min-h-screen flex flex-col">
+      <header className="relative overflow-hidden px-4 pt-14 pb-8">
+        <div className="absolute -top-20 left-1/2 -translate-x-1/2 w-[480px] h-[280px] rounded-full bg-cyan-400/10 blur-3xl pointer-events-none" />
+        <div className="max-w-lg mx-auto relative">
+          <p className="text-[11px] font-black tracking-[0.3em] text-cyan-400 mb-1">ENTRY</p>
+          <h1 className="text-3xl font-black tracking-tight">
+            🎣 <span className="text-gradient">大会に参加する</span>
+          </h1>
+          <p className="text-gray-400 text-sm mt-2">お名前と大会パスワードを入力してください</p>
+        </div>
       </header>
 
-      <main className="flex-1 px-4 pt-8 max-w-lg mx-auto w-full">
-        <form onSubmit={handleSubmit} className="space-y-5">
+      <main className="flex-1 px-4 pt-4 max-w-lg mx-auto w-full">
+        <form onSubmit={handleSubmit} className="glass rounded-2xl p-5 space-y-5 animate-fade-up">
           <Input
             id="name"
             label="お名前"
@@ -67,15 +73,15 @@ function JoinForm() {
             onChange={(e) => setPassword(e.target.value)}
           />
           {error && (
-            <div className="bg-red-50 text-red-700 rounded-xl px-4 py-3 text-sm">
+            <div className="bg-red-400/10 border border-red-400/30 text-red-300 rounded-xl px-4 py-3 text-sm">
               {error}
             </div>
           )}
           <Button type="submit" size="lg" className="w-full" loading={loading}>
-            大会に参加する
+            ⚡ エントリーする
           </Button>
         </form>
-        <p className="text-center text-sm text-gray-400 mt-6">
+        <p className="text-center text-sm text-gray-500 mt-6">
           パスワードは店頭でお受け取りいただけます
         </p>
       </main>
