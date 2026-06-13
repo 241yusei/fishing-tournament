@@ -90,6 +90,9 @@ export default async function AdminDashboardPage() {
                   <Link href={`/admin/tournaments/${t.id}/participants`} className="flex-1">
                     <Button variant="secondary" size="sm" className="w-full">参加者</Button>
                   </Link>
+                  <Link href={`/admin/tournaments/${t.id}/edit`} className="flex-1">
+                    <Button variant="secondary" size="sm" className="w-full">編集</Button>
+                  </Link>
                 </div>
               </div>
             )

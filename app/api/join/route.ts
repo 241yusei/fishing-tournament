@@ -3,6 +3,7 @@ import bcrypt from 'bcryptjs'
 import crypto from 'crypto'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { setTournamentSession } from '@/lib/auth/tournament-session'
+import { normalizePassword } from '@/lib/auth/password'
 
 // レート制限: 同一IPから15分以内に5回まで
 const rateLimitMap = new Map<string, { count: number; resetAt: number }>()
@@ -53,7 +54,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(ERR, { status: 401 })
   }
 
-  const match = await bcrypt.compare(password, tournament.password_hash)
+  const match = await bcrypt.compare(normalizePassword(password), tournament.password_hash)
   if (!match) return NextResponse.json(ERR, { status: 401 })
 
   const sessionToken = crypto.randomBytes(32).toString('hex')

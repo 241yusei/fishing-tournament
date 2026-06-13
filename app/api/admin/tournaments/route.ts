@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import bcrypt from 'bcryptjs'
 import { createClient } from '@/lib/supabase/server'
 import { createAdminClient } from '@/lib/supabase/admin'
+import { normalizePassword } from '@/lib/auth/password'
 
 async function requireAdmin() {
   const supabase = await createClient()
@@ -40,7 +41,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: '必須項目を入力してください' }, { status: 400 })
   }
 
-  const passwordHash = await bcrypt.hash(body.password, 12)
+  const passwordHash = await bcrypt.hash(normalizePassword(body.password), 12)
 
   const supabase = createAdminClient()
   const { data, error } = await supabase
