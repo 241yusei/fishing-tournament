@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "fishing-tournament",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2025-09-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "observability": {
+    "enabled": true
+  }
+  // 環境変数（Supabase）は Cloudflare ダッシュボード or `wrangler secret put` で設定する。
+  //   NEXT_PUBLIC_SUPABASE_URL       … ビルド時に必要（Variables に設定）
+  //   NEXT_PUBLIC_SUPABASE_ANON_KEY  … ビルド時に必要（Variables に設定）
+  //   SUPABASE_SERVICE_ROLE_KEY      … 実行時のみ（Secret に設定・公開厳禁）
+}
